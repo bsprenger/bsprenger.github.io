@@ -6,23 +6,27 @@ redirect_from:
   - /about/
   - /about.html
 ---
-I'm a robotics software engineer with a focus on:
-- Reinforcement learning 🧠
-- Control systems 🎯
-- Physics simulation 💻
+I'm a robotics software engineer interested in:
+- Reinforcement learning
+- World models
+- Control systems
+- Physics simulation
 
-I build **autonomous robotics** systems that **actually touch the real world**.
+By day, I am a **senior controls software engineer** at [Kodiak AI](https://kodiak.ai/) 🚚, where I'm working on **autonomous vehicles**.
 
-- 🤖 Current: **controls software engineer** @ [Kodiak AI](https://kodiak.ai/), where I'm working on **autonomous vehicles** 🚚
-- ✨ Side interests: [spaced repetition systems](https://gwern.net/spaced-repetition), reading [James Joyce](https://en.wikipedia.org/wiki/James_Joyce), and looking at [Lucian Freud](https://en.wikipedia.org/wiki/Lucian_Freud) paintings
+By night, I maintain [TorchRL](https://github.com/pytorch/rl), PyTorch's official reinforcement learning library.
 
-## Recent Work
-### 📘 Papers
-- [SwarmGPT: Combining Large Language Models with Safe Motion Planning for Drone Swarm Choreography](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11197931)
+Outside of robots, I am interested in:
+- [Spaced repetition systems](https://gwern.net/spaced-repetition)
+- Reading [James Joyce](https://en.wikipedia.org/wiki/James_Joyce)
+- Oil painting, and looking at [Lucian Freud](https://en.wikipedia.org/wiki/Lucian_Freud) paintings
+
+## Recent Highlights
+
+- Kodiak successfully completed [our first unsupervised autonomous highway delivery](https://kodiak.ai/news/interstate-2-0-driverless-trucking), traveling a 219-mile route from Dallas to Houston without a human in the cab.
+- We published [SwarmGPT: Combining Large Language Models with Safe Motion Planning for Drone Swarm Choreography](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11197931) in IEEE Robotics and Automation Letters!
 
 ## Get In Touch
 
 If you're curious to hear more about what I'm working on, reach out [on LinkedIn](https://www.linkedin.com/in/bensprenger/) or at `bensprenger1999 [at] gmail [dot] com`
 
-
-Check out my [blog posts](/year-archive/) to learn more about my projects and experiments!
