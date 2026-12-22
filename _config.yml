@@ -183,6 +183,7 @@ exclude:
   - local
   - log
   - node_modules
+  - _pages/portfolio.html
   - package.json*
   - Rakefile
   - README
