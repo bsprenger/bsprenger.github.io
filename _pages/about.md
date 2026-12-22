@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: "👋 Hi, I'm Ben"
+title: "Hi, I'm Ben"
 author_profile: true
 redirect_from: 
   - /about/
@@ -12,7 +12,7 @@ I'm a robotics software engineer interested in:
 - Control systems
 - Physics simulation
 
-By day, I am a **senior controls software engineer** at [Kodiak AI](https://kodiak.ai/) 🚚, where I'm working on **autonomous vehicles**.
+By day, I am a **senior controls software engineer** at [Kodiak AI](https://kodiak.ai/), where I'm working on **autonomous vehicles**.
 
 By night, I maintain [TorchRL](https://github.com/pytorch/rl), PyTorch's official reinforcement learning library.
 

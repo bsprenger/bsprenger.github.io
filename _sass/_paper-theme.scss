@@ -1,0 +1,12 @@
+/* Typography and shape variables consumed by the theme's layout styles. */
+$paper-serif-font: Cmunrm, "Times New Roman", sans-serif;
+
+$serif: $paper-serif-font;
+$sans-serif: $paper-serif-font;
+$sans-serif-narrow: $paper-serif-font;
+$global-font-family: $paper-serif-font;
+$header-font-family: $paper-serif-font;
+$caption-font-family: $paper-serif-font;
+
+$border-radius: 0;
+$box-shadow: none;
