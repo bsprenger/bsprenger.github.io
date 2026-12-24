@@ -1,18 +1,21 @@
 ---
 permalink: /
-title: "Hi, I'm Ben"
-author_profile: true
+author_profile: false
+centered: true
 redirect_from: 
   - /about/
   - /about.html
 ---
+<h1 id="ben-sprenger">Ben Sprenger<label for="sn-ben" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-ben" class="margin-toggle"><span class="sidenote title-sidenote"><img src="{{ '/images/IMG_8075.JPG' | relative_url }}" alt="Ben Sprenger"><span class="title-sidenote__caption">This is me!</span></span></h1>
+
 I'm a robotics software engineer interested in:
 - Reinforcement learning
 - World models
 - Control systems
 - Physics simulation
 
-By day, I am a **senior controls software engineer** at [Kodiak AI](https://kodiak.ai/), where I'm working on **autonomous vehicles**.
+
+By day, I am a senior controls software engineer at [Kodiak AI](https://kodiak.ai/), where I work on autonomous vehicles.
 
 By night, I maintain [TorchRL](https://github.com/pytorch/rl), PyTorch's official reinforcement learning library.
 
@@ -28,5 +31,5 @@ Outside of robots, I am interested in:
 
 ## Get In Touch
 
-If you're curious to hear more about what I'm working on, reach out [on LinkedIn](https://www.linkedin.com/in/bensprenger/) or at `bensprenger1999 [at] gmail [dot] com`
+If you're curious to hear more about what I'm working on, find me on [LinkedIn](https://www.linkedin.com/in/bensprenger/), [GitHub](https://github.com/bsprenger), or [Google Scholar](https://scholar.google.com/citations?user=NXP4kkUAAAAJ&hl=en), or email me at `bensprenger1999 [at] gmail [dot] com`.
 

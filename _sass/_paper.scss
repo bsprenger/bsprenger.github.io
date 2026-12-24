@@ -1,171 +1,456 @@
-/* Flat paper palette and typeset page layout. */
+/* Tufte-inspired typography and page rhythm, adapted to the site layout. */
 @font-face {
-  font-family: Cmunrm;
-  src: url("https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Serif/cmunrm.woff") format("woff");
+  font-family: "ET Book";
+  src: url("https://cdn.jsdelivr.net/gh/edwardtufte/tufte-css@gh-pages/et-book/et-book-roman-line-figures/et-book-roman-line-figures.woff") format("woff");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: Cmunrm;
-  src: url("https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Serif/cmunbx.woff") format("woff");
+  font-family: "ET Book";
+  src: url("https://cdn.jsdelivr.net/gh/edwardtufte/tufte-css@gh-pages/et-book/et-book-semi-bold-old-style-figures/et-book-semi-bold-old-style-figures.woff") format("woff");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ET Book";
+  src: url("https://cdn.jsdelivr.net/gh/edwardtufte/tufte-css@gh-pages/et-book/et-book-bold-line-figures/et-book-bold-line-figures.woff") format("woff");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: Cmunrm;
-  src: url("https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Serif/cmunti.woff") format("woff");
+  font-family: "ET Book";
+  src: url("https://cdn.jsdelivr.net/gh/edwardtufte/tufte-css@gh-pages/et-book/et-book-display-italic-old-style-figures/et-book-display-italic-old-style-figures.woff") format("woff");
   font-style: italic;
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: Cmunrm;
-  src: url("https://cdn.jsdelivr.net/gh/bitmaks/cm-web-fonts@latest/font/Serif/cmunbi.woff") format("woff");
-  font-style: italic;
-  font-weight: 700;
+  font-family: "ET Book Old Style";
+  src: url("https://cdn.jsdelivr.net/gh/edwardtufte/tufte-css@gh-pages/et-book/et-book-roman-old-style-figures/et-book-roman-old-style-figures.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 
 :root,
 html[data-theme="dark"] {
-  --global-base-color: #e5e5e5;
+  --global-base-color: #666;
   --global-bg-color: #fdfdfd;
   --global-footer-bg-color: #fdfdfd;
-  --global-border-color: #e5e5e5;
-  --global-dark-border-color: #e5e5e5;
-  --global-code-background-color: #f7f7f7;
+  --global-border-color: #ddd;
+  --global-dark-border-color: #bbb;
+  --global-code-background-color: #f6f6f6;
   --global-code-text-color: #111;
   --global-fig-caption-color: #555;
-  --global-link-color: #1a4b84;
-  --global-link-color-hover: #12355e;
-  --global-link-color-visited: #1a4b84;
+  --global-link-color: #111;
+  --global-link-color-hover: #111;
+  --global-link-color-visited: #111;
   --global-masthead-link-color: #111;
-  --global-masthead-link-color-hover: #1a4b84;
+  --global-masthead-link-color-hover: #111;
   --global-text-color: #111;
-  --global-text-color-light: #444;
-  --global-thead-color: #f3f3f3;
+  --global-text-color-light: #555;
+  --global-thead-color: #f4f4f4;
 }
 
 html {
   color-scheme: light;
+  font-size: 16px;
 }
 
 body {
-  font-size: 16px;
-  line-height: 25px;
   color: #111;
-  background-color: #fdfdfd;
+  background: #fdfdfd;
+  font-family: $paper-serif-font;
+  line-height: 1.5;
 }
 
 #main {
-  max-width: 1050px;
-  padding-top: 2em;
+  max-width: 1400px;
+  padding-top: 1.5rem;
 }
 
 .page__inner-wrap {
-  max-width: 72ch;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #111;
+  font-family: $header-font-family;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.1;
+  border: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  font-style: normal;
+}
+
+h2 {
+  color: #777;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1rem;
+  font-style: italic;
 }
 
 .page__content {
-  font-size: 16px;
-  line-height: 25px;
+  counter-reset: sidenote-counter;
+  font-size: 1rem;
+  line-height: 23px;
+
+  > p,
+  > ul,
+  > ol,
+  > blockquote,
+  > table,
+  > .footnotes {
+    width: 70%;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
   p {
-    margin: 0 0 1.55em;
+    margin: 1.25rem auto;
+    padding-right: 0;
+    vertical-align: baseline;
 
     &:has(+ ul),
     &:has(+ ol) {
-      margin-bottom: 0.55em;
+      margin-bottom: 0.45rem;
     }
   }
 
   ul,
   ol {
-    margin-top: 0;
-    margin-bottom: 1.45em;
+    margin: 0 auto 1.25rem;
+    padding-left: 1.4em;
+  }
+
+  li:not(:first-child) {
+    margin-top: 0.25rem;
   }
 
   h1,
   h2,
-  h3 {
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.6em;
+  h3,
+  h4,
+  h5,
+  h6 {
+    width: 70%;
+    color: #111;
+    font-family: $header-font-family;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.1;
+    border: 0;
+    padding: 0;
   }
 
   h1 {
-    font-size: 2em;
+    width: 70%;
+    font-style: normal;
+    font-size: 2rem;
     line-height: 1.2;
-    margin-top: 1.8em;
+    margin: 0.5rem auto 1.5rem;
+    position: relative;
   }
 
   h2 {
-    font-size: 1.5em;
-    line-height: 1.25;
-    border-bottom: none;
-    padding-bottom: 0;
-    margin-top: 1.8em;
+    color: #777;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 2.8rem auto 1.4rem;
   }
 
   h3 {
-    font-size: 1.2em;
+    font-size: 1.2rem;
     line-height: 1.3;
-    margin-top: 1.5em;
+    margin: 2rem auto 1.4rem;
   }
 
+  h4,
+  h5,
+  h6 {
+    font-size: 1rem;
+    margin: 1.8rem auto 1rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.1em;
+
+    &:hover,
+    &:visited {
+      color: inherit;
+    }
+  }
+
+  a:focus-visible {
+    outline: 2px solid #666;
+    outline-offset: 4px;
+  }
+
+  blockquote {
+    margin: 2rem 0;
+    padding-left: 1.5rem;
+    border-left: 1px solid #bbb;
+    font-style: italic;
+
+    p {
+      width: 100%;
+    }
+  }
+
+  code,
+  pre > code {
+    font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+
+  pre {
+    width: 100%;
+    overflow-x: auto;
+    background: #f6f6f6;
+    border: 1px solid #e5e5e5;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .sidenote,
+  .marginnote {
+    float: right;
+    clear: right;
+    width: 50%;
+    margin-right: -60%;
+    margin-top: 0.3rem;
+    margin-bottom: 0;
+    color: #444;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .sidenote-number {
+    counter-increment: sidenote-counter;
+  }
+
+  .sidenote-number::after,
+  .sidenote::before {
+    font-family: "ET Book Old Style", $paper-serif-font;
+    font-size: 1rem;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.5rem;
+  }
+
+  .sidenote-number::after {
+    content: counter(sidenote-counter);
+    left: 0.1rem;
+  }
+
+  .sidenote::before {
+    content: counter(sidenote-counter) " ";
+  }
+
+  .title-sidenote {
+    position: absolute;
+    top: 0;
+    right: -34%;
+    float: none;
+    clear: none;
+    width: 28%;
+    margin: 0;
+    color: #444;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .title-sidenote img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .title-sidenote__caption {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  input.margin-toggle {
+    display: none;
+  }
+
+  label.sidenote-number {
+    display: inline-block;
+    max-height: 2rem;
+    cursor: pointer;
+  }
+
+  label.margin-toggle:not(.sidenote-number) {
+    display: none;
+  }
+
+  figure {
+    max-width: 70%;
+    margin: 0 0 2rem;
+  }
+
+  figcaption {
+    float: right;
+    clear: right;
+    max-width: 40%;
+    margin: 0;
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  .footnotes {
+    clear: both;
+    margin-top: 3rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #ccc;
+    font-size: 1.1rem;
+    line-height: 1.45;
+
+    ol {
+      width: 100%;
+      margin: 0;
+      padding-left: 1.5rem;
+    }
+
+    p {
+      width: 100%;
+      margin: 0.35rem 0;
+      font-size: inherit;
+      line-height: inherit;
+    }
+  }
 }
 
 .page__title {
-  font-size: 2em;
-  line-height: 1.15;
+  color: #111;
+  font-family: $header-font-family;
+  font-size: 2rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.sidebar {
+  color: #222;
+  font-family: $paper-serif-font;
+  opacity: 1;
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #111;
+    font-family: $paper-serif-font;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  p,
+  li {
+    font-family: $paper-serif-font;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .author__name {
+    margin: 0.4rem 0 0.3rem;
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+
+  .author__bio {
+    margin: 0.45rem 0 1rem;
+    color: #444;
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+
+  .author__avatar img {
+    width: 90%;
+    max-width: 150px;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .author__urls a {
+    text-decoration: none;
+  }
+
+  .author__urls a:hover {
+    text-decoration: underline;
+  }
+
+  .author__urls-wrapper .btn {
+    border: 1px solid #aaa;
+    border-radius: 0;
+    background: transparent;
+    color: #111;
+    font-family: $paper-serif-font;
+    box-shadow: none;
+  }
 }
 
 @media (min-width: 64em) {
-  .page {
-    position: relative;
-    left: 1.5em;
-  }
-
   .sidebar {
-    transform: translate3d(-1em, 0, 0);
+    transform: none;
+    padding-right: 1em;
   }
-}
 
-@media (min-width: 70em) {
-  .sidebar {
-    transform: translate3d(-2em, 0, 0);
+  .page--centered {
+    float: none;
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
   }
-}
-
-@media (min-width: 80em) {
-  .sidebar {
-    transform: translate3d(-2.5em, 0, 0);
-  }
-}
-
-.page__content a {
-  color: #00e;
-  text-decoration: underline;
-
-  &:hover,
-  &:visited {
-    color: #00e;
-  }
-}
-
-.page__content a:focus-visible {
-  outline: 2px solid #00e;
-  outline-offset: 5px;
 }
 
 .masthead {
-  background-color: #fdfdfd;
-  border-bottom: 1px solid #e5e5e5;
+  background: #fdfdfd;
+  border-bottom: 0;
   box-shadow: none;
 
   &::after {
@@ -173,34 +458,78 @@ body {
   }
 }
 
+.masthead__menu-item--lg {
+  font-family: $paper-serif-font;
+  font-weight: 400;
+}
+
+.masthead a {
+  text-decoration: none;
+}
+
 .page__footer {
-  background: transparent;
-  border-top: 1px solid #e5e5e5;
-  color: #111;
+  background: #fdfdfd;
+  border-top: 1px solid #ddd;
+  color: #555;
   box-shadow: none;
 }
 
-.author__avatar img {
-  width: 90%;
-  max-width: 150px;
-  border-radius: 4px;
-  border: none;
-  padding: 0;
-}
-
-.sidebar {
-  opacity: 0.92;
-
-  @media (min-width: 64em) {
-    padding-right: 2.5em;
-  }
-}
-
-/* Remove a few component-specific shadows that do not use $box-shadow. */
 .notice,
 .sidebar__right,
 .search-content,
 .page__content a:hover img,
 .archive__item-teaser img {
   box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .page__content {
+    > p,
+    > ul,
+    > ol,
+    > blockquote,
+    > table,
+    > .footnotes,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      width: 100%;
+      max-width: none;
+    }
+
+    label.margin-toggle:not(.sidenote-number) {
+      display: inline;
+      cursor: pointer;
+    }
+
+    .sidenote,
+    .marginnote {
+      display: none;
+    }
+
+    .margin-toggle:checked + .sidenote,
+    .margin-toggle:checked + .marginnote {
+      display: block;
+      float: none;
+      clear: both;
+      width: 95%;
+      margin: 1rem 2.5%;
+      position: static;
+    }
+
+    .title-sidenote {
+      display: none;
+      position: static;
+      float: none;
+      width: 95%;
+      margin: 1rem 2.5%;
+    }
+
+    .margin-toggle:checked + .title-sidenote {
+      display: block;
+    }
+  }
 }

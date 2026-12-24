@@ -9,7 +9,7 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default" # Currently available options are "default", "air"
-title                    : "Ben Sprenger"
+title                    : "About"
 title_separator          : "-"
 name                     : &name "Ben Sprenger"
 description              : &description "Robotics software engineer"
@@ -25,9 +25,8 @@ author:
   avatar           : "IMG_8075.JPG"
   name             : "Ben Sprenger"
   pronouns         : # example: "she/her"  
-  bio              : "Autonomous vehicles @ Kodiak AI\nMSc in Robotics @ ETH Zürich"
+  bio              : "Autonomous vehicles @ Kodiak AI"
   location         : "San Francisco"
-  employer         : "Kodiak AI"
   uri              : # URL
   email            : "bensprenger1999@gmail.com"
 
@@ -184,6 +183,7 @@ exclude:
   - log
   - node_modules
   - _pages/portfolio.html
+  - _pages/cv.md
   - package.json*
   - Rakefile
   - README

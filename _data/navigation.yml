@@ -15,5 +15,6 @@ main:
   # - title: "Portfolio"
   #   url: /portfolio/
     
-  - title: "CV"
-    url: /cv/
+  # Temporarily disabled; restore these lines to show the CV link.
+  # - title: "CV"
+  #   url: /cv/
